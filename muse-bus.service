@@ -1,0 +1,37 @@
+[Unit]
+Description=Muse Bus task service
+After=network.target
+
+[Service]
+Type=simple
+User=musebus
+Group=musebus
+WorkingDirectory=/opt/muse-bus
+EnvironmentFile=/etc/muse-bus/env
+ExecStart=/usr/bin/python3 /opt/muse-bus/muse_bus.py
+Restart=on-failure
+RestartSec=2
+MemoryMax=200M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/muse-bus
+CapabilityBoundingSet=
+LockPersonality=true
+PrivateDevices=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target
