@@ -91,13 +91,14 @@ The installer creates a dedicated `musebus` system user, a random token at `/etc
 
 ## Tests
 
-Run the local HTTP smoke test (no root or systemd required):
+Run the local HTTP smoke test and the standard-library workflow tests (no root, systemd, or third-party Python packages required):
 
 ```sh
 ./test.sh
+python3 -m unittest discover -s tests -v
 ```
 
-It uses a temporary SQLite database and a local test token. The API also supports the return/requeue retry sequence documented above.
+Both test suites use a temporary SQLite database and a local test token. The unittest suite also covers returned-task requeueing, invalid transitions, task ordering, authentication failures, and required task fields.
 
 ---
 
